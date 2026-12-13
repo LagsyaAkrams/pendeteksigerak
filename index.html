@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IsyaratKata — Deteksi Bahasa Isyarat ke Teks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>IsyaratKata <small>AI Sign-to-Text</small></h1>
+    </div>
+    <div class="status-pill" id="modelStatus">Memuat Model AI...</div>
+  </header>
+
+  <main class="workspace">
+    <!-- Kolom Kiri: Kamera & Output Kata -->
+    <section class="camera-section">
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+
+        <!-- HUD Deteksi Real-Time -->
+        <div class="hud-top">
+          <div class="detected-badge">
+            <span class="label">Terdeteksi</span>
+            <span class="char" id="liveChar">-</span>
+          </div>
+          <div class="hold-wrapper">
+            <div class="hold-label" id="holdLabel">Arahkan tangan ke kamera</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="toggleCamBtn" class="btn-cam">Mulai Kamera</button>
+      </div>
+
+      <!-- Kotak Pembentuk Kata & Kalimat -->
+      <div class="sentence-box">
+        <div class="sentence-header">
+          <span>Hasil Kata & Kalimat</span>
+          <div class="sentence-actions">
+            <button id="spaceBtn" title="Tambah Spasi">␣ Spasi</button>
+            <button id="backspaceBtn" title="Hapus 1 Huruf">⌫ Hapus</button>
+            <button id="clearBtn" class="danger" title="Bersihkan Semua">Reset</button>
+          </div>
+        </div>
+        <textarea id="sentenceOutput" rows="3" placeholder="Huruf yang terdeteksi akan tersusun menjadi kata di sini..."></textarea>
+        <div class="sentence-footer">
+          <button id="speakBtn" class="primary">🔊 Bacakan Kalimat</button>
+          <button id="copyBtn">📋 Salin Teks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kolom Kanan: Panduan Isyarat Lengkap -->
+    <aside class="guide-section">
+      <div class="guide-header">
+        <h2>Panduan Isyarat (A–Z & Kontrol)</h2>
+        <p>Tahan posisi jari selama <strong>1,2 detik</strong> hingga bar penuh untuk mencetak huruf.</p>
+      </div>
+
+      <div class="control-cards">
+        <div class="ctrl-card">
+          <span class="badge space">SPASI</span>
+          <p>Buka semua <strong>5 jari</strong> lebar-lebar (telapak menghadap kamera).</p>
+        </div>
+        <div class="ctrl-card">
+          <span class="badge del">HAPUS</span>
+          <p>Acungkan <strong>jempol ke bawah</strong> (empat jari lainnya mengepal).</p>
+        </div>
+      </div>
+
+      <div class="alphabet-grid" id="guideGrid"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
